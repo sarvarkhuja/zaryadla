@@ -604,96 +604,11 @@
 					</p>
 					<button type="button" class="reset" id="reset">Yana yuborish</button>
 				</section>
-
-				<div class="gear-row">
-					<button
-						type="button"
-						class="gear"
-						id="toggle-setup"
-						aria-expanded="false"
-						aria-controls="setup"
-					>
-						<svg
-							width="13"
-							height="13"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<circle cx="12" cy="12" r="3"></circle>
-							<path
-								d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
-							></path>
-						</svg>
-						Google Sheets ulanishi
-					</button>
-				</div>
-
-				<section class="card setup" id="setup" hidden>
-					<div class="setup-title">Google Sheets-ga ulash — 3 qadam</div>
-					<ol>
-						<li>
-							Yangi <b>Google Sheet</b> oching → menyudan
-							<b>Extensions → Apps Script</b> ni tanlang.
-						</li>
-						<li>
-							Ochilgan muharrirdagi kodni o'chirib, quyidagini joylashtiring va
-							saqlang:
-						</li>
-					</ol>
-					<div class="codewrap">
-						<pre id="code">
-function doPost(e) {
-  var clean = function (v) {
-    v = String(v || "");
-    return /^[=+@\t\r-]/.test(v) ? "'" + v : v;
-  };
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Sana", "Telefon", "Telegram", "Umidlar"]);
-  }
-  sheet.appendRow([
-    new Date(),
-    clean(e.parameter.phone),
-    clean(e.parameter.telegram),
-    clean(e.parameter.hopes)
-  ]);
-  return ContentService.createTextOutput("OK");
-}
-
-function doGet() {
-  return ContentService.createTextOutput("OK");
-}</pre
-						>
-						<button type="button" class="copy" id="copy">Nusxalash</button>
-					</div>
-					<ol start="3">
-						<li>
-							<b>Deploy → New deployment → Web app</b>: "Execute as" =
-							<b>Me</b>, "Who has access" = <b>Anyone</b> → Deploy. Chiqqan
-							<b>Web app URL</b> ni nusxalang va <b>index.html</b> faylidagi
-							<b>APPS_SCRIPT_URL</b> o'zgaruvchisiga joylashtiring.
-						</li>
-					</ol>
-					<div class="note">
-						Ustunlar: <b>Sana · Telefon · Telegram · Umidlar</b>. URL
-						kiritilmaguncha forma demo rejimida ishlaydi (ma'lumot saqlanmaydi).
-					</div>
-					<div class="status">Holat: <span id="status-val"></span></div>
-				</section>
 			</main>
 		</div>
 
 		<script>
-			// Sozlamalar ---------------------------------------------------------------
-			// Apps Script Web app URL (https://script.google.com/macros/s/…/exec).
-			// Bo'sh bo'lsa forma demo rejimida ishlaydi — ma'lumot hech qayerga saqlanmaydi.
-			// O'rnatish qadamlari: README.md yoki sahifadagi "Google Sheets ulanishi" bo'limi.
-			// Mo'ljallangan jadval: https://docs.google.com/spreadsheets/d/1fDyJy2Dsfmu6_MQh8uAUeThXr5fhNWaNX-nqO8WmLhw/
+
 			const APPS_SCRIPT_URL =
 				"https://script.google.com/macros/s/AKfycbxpGmbaqOLKXmHxYvLCNNxBv8AHHDafhib_C2cwuhy7zsAtWnN2RSQzEO8B9bDmxofL/exec";
 			const SHOW_TELEGRAM = false;
