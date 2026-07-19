@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="uz">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Zaryadla — Tez orada</title>
+		<meta
+			name="description"
+			content="7 kVt EV zaryadlash — quvvat ulashish ilovasi. Birinchilardan bo'lib xabardor bo'ling."
+		/>
+		<link
+			rel="icon"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -5 34 34'%3E%3Crect x='-5' y='-5' width='34' height='34' rx='8' fill='%2318181b'/%3E%3Cpolygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			body {
+				margin: 0;
+				background: #fafafa;
+				font-family:
+					"Geist",
+					system-ui,
+					-apple-system,
+					sans-serif;
+				-webkit-font-smoothing: antialiased;
+			}
+			a {
+				color: #18181b;
+			}
+			a:hover {
+				color: #52525b;
+			}
+			[hidden] {
+				display: none !important;
+			}
+			[tabindex="-1"]:focus {
+				outline: none;
+			}
+			@keyframes pop {
+				0% {
+					transform: scale(0.6);
+					opacity: 0;
+				}
+				70% {
+					transform: scale(1.08);
+				}
+				100% {
+					transform: scale(1);
+					opacity: 1;
+				}
+			}
+			@keyframes fadeUp {
+				from {
+					opacity: 0;
+					transform: translateY(8px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			.page {
+				min-height: 100vh;
+				min-height: 100dvh;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				padding: 24px 16px;
+				box-sizing: border-box;
+			}
+			.stack {
+				width: 100%;
+				max-width: 400px;
+				display: flex;
+				flex-direction: column;
+				gap: 16px;
+			}
+
+			.header {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 10px;
+				text-align: center;
+				margin-bottom: 4px;
+			}
+			.logo {
+				width: 44px;
+				height: 44px;
+				border-radius: 12px;
+				background: #18181b;
+				color: #fff;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.title-row {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.title-row h1 {
+				margin: 0;
+				font-size: 22px;
+				font-weight: 700;
+				letter-spacing: -0.02em;
+				color: #09090b;
+			}
+			.badge {
+				font-size: 11px;
+				font-weight: 600;
+				padding: 3px 8px;
+				border-radius: 999px;
+				background: #ecfccb;
+				color: #3f6212;
+				border: 1px solid #d9f99d;
+			}
+			.tagline {
+				margin: 0;
+				font-size: 13.5px;
+				line-height: 1.5;
+				color: #71717a;
+				max-width: 320px;
+			}
+
+			.card {
+				background: #fff;
+				border: 1px solid #e4e4e7;
+				border-radius: 14px;
+				box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+				padding: 20px;
+				display: flex;
+				flex-direction: column;
+				gap: 18px;
+			}
+			.field {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+			}
+			.label {
+				font-size: 13.5px;
+				font-weight: 600;
+				color: #09090b;
+			}
+			.label .opt {
+				font-weight: 400;
+				color: #a1a1aa;
+			}
+
+			.hopes {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+			}
+			.hope {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				padding: 11px 12px;
+				border: 1px solid #e4e4e7;
+				background: #fff;
+				border-radius: 10px;
+				cursor: pointer;
+				min-height: 44px;
+				box-sizing: border-box;
+				transition:
+					border-color 0.15s,
+					background 0.15s;
+			}
+			.hope:has(input:checked) {
+				border-color: #18181b;
+				background: #fafafa;
+			}
+			.hope:has(input:focus-visible) {
+				outline: 2px solid #18181b;
+				outline-offset: 2px;
+			}
+			.hope input {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				opacity: 0;
+				pointer-events: none;
+			}
+			.hope .box {
+				width: 18px;
+				height: 18px;
+				flex: none;
+				border-radius: 5px;
+				border: 1px solid #d4d4d8;
+				background: #fff;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				transition: all 0.15s;
+			}
+			.hope:has(input:checked) .box {
+				border-color: #18181b;
+				background: #18181b;
+			}
+			.hope .box svg {
+				display: none;
+			}
+			.hope:has(input:checked) .box svg {
+				display: block;
+			}
+			.hope .txt {
+				font-size: 13.5px;
+				color: #18181b;
+				line-height: 1.35;
+			}
+
+			.phone-row {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.prefix {
+				flex: none;
+				height: 42px;
+				display: flex;
+				align-items: center;
+				padding: 0 12px;
+				border: 1px solid #e4e4e7;
+				border-radius: 10px;
+				background: #f4f4f5;
+				font-size: 14px;
+				font-weight: 500;
+				color: #52525b;
+				box-sizing: border-box;
+			}
+			input.text-input {
+				height: 42px;
+				padding: 0 12px;
+				border: 1px solid #e4e4e7;
+				border-radius: 10px;
+				font-size: 14px;
+				color: #09090b;
+				background: #fff;
+				box-sizing: border-box;
+				transition:
+					border-color 0.15s,
+					box-shadow 0.15s;
+			}
+			#phone {
+				flex: 1;
+				min-width: 0;
+				font-family: "Geist Mono", ui-monospace, monospace;
+			}
+			input::placeholder {
+				color: #a1a1aa;
+			}
+			input:focus {
+				outline: none;
+				border-color: #18181b !important;
+				box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.1);
+			}
+			.error {
+				font-size: 12px;
+				color: #dc2626;
+			}
+
+			.submit {
+				height: 44px;
+				border: none;
+				border-radius: 10px;
+				background: #18181b;
+				color: #fff;
+				font-size: 14px;
+				font-weight: 600;
+				font-family: inherit;
+				cursor: pointer;
+				transition:
+					background 0.15s,
+					transform 0.1s;
+			}
+			.submit:hover:not(:disabled) {
+				background: #27272a;
+			}
+			.submit:active:not(:disabled) {
+				transform: scale(0.985);
+			}
+			.submit:disabled {
+				cursor: default;
+			}
+
+			.done {
+				padding: 36px 24px;
+				align-items: center;
+				gap: 12px;
+				text-align: center;
+				animation: fadeUp 0.3s ease;
+			}
+			.done-icon {
+				width: 52px;
+				height: 52px;
+				border-radius: 999px;
+				background: #ecfccb;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				animation: pop 0.35s ease;
+			}
+			.done-title {
+				font-size: 17px;
+				font-weight: 700;
+				letter-spacing: -0.01em;
+				color: #09090b;
+			}
+			.done-text {
+				margin: 0;
+				font-size: 13.5px;
+				line-height: 1.5;
+				color: #71717a;
+			}
+			.reset {
+				margin-top: 6px;
+				height: 36px;
+				padding: 0 14px;
+				border: 1px solid #e4e4e7;
+				border-radius: 10px;
+				background: #fff;
+				color: #18181b;
+				font-size: 13px;
+				font-weight: 500;
+				font-family: inherit;
+				cursor: pointer;
+			}
+			.reset:hover {
+				background: #f4f4f5;
+			}
+
+			.gear-row {
+				display: flex;
+				justify-content: center;
+			}
+			.gear {
+				border: none;
+				background: none;
+				padding: 8px;
+				font-size: 12px;
+				color: #a1a1aa;
+				font-family: inherit;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				gap: 6px;
+			}
+			.gear:hover {
+				color: #52525b;
+			}
+
+			.setup {
+				box-shadow: none;
+				gap: 14px;
+				animation: fadeUp 0.25s ease;
+			}
+			.setup-title {
+				font-size: 14px;
+				font-weight: 700;
+				letter-spacing: -0.01em;
+				color: #09090b;
+			}
+			.setup ol {
+				margin: 0;
+				padding-left: 18px;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				font-size: 13px;
+				line-height: 1.55;
+				color: #3f3f46;
+			}
+			.codewrap {
+				position: relative;
+			}
+			.codewrap pre {
+				margin: 0;
+				padding: 14px;
+				background: #18181b;
+				border-radius: 10px;
+				overflow-x: auto;
+				font-family: "Geist Mono", ui-monospace, monospace;
+				font-size: 11.5px;
+				line-height: 1.6;
+				color: #e4e4e7;
+			}
+			.copy {
+				position: absolute;
+				top: 8px;
+				right: 8px;
+				height: 28px;
+				padding: 0 10px;
+				border: 1px solid #3f3f46;
+				border-radius: 7px;
+				background: #27272a;
+				color: #e4e4e7;
+				font-size: 11.5px;
+				font-weight: 500;
+				font-family: inherit;
+				cursor: pointer;
+			}
+			.copy:hover {
+				background: #3f3f46;
+			}
+			.note {
+				padding: 10px 12px;
+				border-radius: 10px;
+				background: #fafafa;
+				border: 1px solid #f4f4f5;
+				font-size: 12px;
+				line-height: 1.5;
+				color: #71717a;
+			}
+			.status {
+				font-size: 12px;
+				color: #a1a1aa;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="page">
+			<main class="stack">
+				<header class="header">
+					<div class="logo">
+						<svg
+							width="22"
+							height="22"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<polygon
+								points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+							></polygon>
+						</svg>
+					</div>
+					<div class="title-row">
+						<h1>Zaryadla</h1>
+						<span class="badge">Tez orada</span>
+					</div>
+					<p class="tagline">
+						7 kVt EV zaryadlash — quvvat ulashish ilovasi. Birinchilardan bo'lib
+						xabardor bo'ling.
+					</p>
+				</header>
+
+				<form id="form" class="card" novalidate tabindex="-1">
+					<div class="field">
+						<div class="label" id="hopes-label">Siz uchun eng muhimi nima?</div>
+						<div class="hopes" role="group" aria-labelledby="hopes-label">
+							<label class="hope">
+								<input type="checkbox" name="hope" value="📍 Yaqin zaryad" />
+								<span class="box"
+									><svg
+										width="11"
+										height="11"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="#fff"
+										stroke-width="3.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<polyline points="20 6 9 17 4 12"></polyline></svg
+								></span>
+								<span class="txt">📍 Yaqin zaryad</span>
+							</label>
+							<label class="hope">
+								<input type="checkbox" name="hope" value="💰 Arzon narx" />
+								<span class="box"
+									><svg
+										width="11"
+										height="11"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="#fff"
+										stroke-width="3.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<polyline points="20 6 9 17 4 12"></polyline></svg
+								></span>
+								<span class="txt">💰 Arzon narx</span>
+							</label>
+							<label class="hope">
+								<input
+									type="checkbox"
+									name="hope"
+									value="📅 Oldindan band qilish"
+								/>
+								<span class="box"
+									><svg
+										width="11"
+										height="11"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="#fff"
+										stroke-width="3.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<polyline points="20 6 9 17 4 12"></polyline></svg
+								></span>
+								<span class="txt">📅 Oldindan band qilish</span>
+							</label>
+							<label class="hope">
+								<input
+									type="checkbox"
+									name="hope"
+									value="💸 Zaryadkamdan daromad"
+								/>
+								<span class="box"
+									><svg
+										width="11"
+										height="11"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="#fff"
+										stroke-width="3.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<polyline points="20 6 9 17 4 12"></polyline></svg
+								></span>
+								<span class="txt">💸 Zaryadkamdan daromad</span>
+							</label>
+						</div>
+					</div>
+
+					<div class="field">
+						<label class="label" for="phone">Telefon raqam</label>
+						<div class="phone-row">
+							<span class="prefix">+998</span>
+							<input
+								class="text-input"
+								id="phone"
+								type="tel"
+								inputmode="numeric"
+								autocomplete="tel-national"
+								placeholder="90 123 45 67"
+								aria-describedby="phone-error"
+							/>
+						</div>
+						<div class="error" id="phone-error" role="alert" hidden>
+							To'liq raqam kiriting — 9 ta raqam
+						</div>
+					</div>
+
+					<div class="field" id="tg-field" hidden>
+						<label class="label" for="tg"
+							>Telegram <span class="opt">(ixtiyoriy)</span></label
+						>
+						<input
+							class="text-input"
+							id="tg"
+							type="text"
+							autocomplete="off"
+							placeholder="@username"
+						/>
+					</div>
+
+					<button type="submit" id="submit" class="submit">
+						Ro'yxatdan o'tish
+					</button>
+				</form>
+
+				<section class="card done" id="done" tabindex="-1" hidden>
+					<div class="done-icon">
+						<svg
+							width="26"
+							height="26"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="#4d7c0f"
+							stroke-width="2.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<polyline points="20 6 9 17 4 12"></polyline>
+						</svg>
+					</div>
+					<div class="done-title">Rahmat! Ro'yxatdasiz</div>
+					<p class="done-text">
+						Ilova ishga tushishi bilan sizga birinchilardan bo'lib xabar
+						beramiz.
+					</p>
+					<button type="button" class="reset" id="reset">Yana yuborish</button>
+				</section>
+
+				<div class="gear-row">
+					<button
+						type="button"
+						class="gear"
+						id="toggle-setup"
+						aria-expanded="false"
+						aria-controls="setup"
+					>
+						<svg
+							width="13"
+							height="13"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<circle cx="12" cy="12" r="3"></circle>
+							<path
+								d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+							></path>
+						</svg>
+						Google Sheets ulanishi
+					</button>
+				</div>
+
+				<section class="card setup" id="setup" hidden>
+					<div class="setup-title">Google Sheets-ga ulash — 3 qadam</div>
+					<ol>
+						<li>
+							Yangi <b>Google Sheet</b> oching → menyudan
+							<b>Extensions → Apps Script</b> ni tanlang.
+						</li>
+						<li>
+							Ochilgan muharrirdagi kodni o'chirib, quyidagini joylashtiring va
+							saqlang:
+						</li>
+					</ol>
+					<div class="codewrap">
+						<pre id="code">
+function doPost(e) {
+  var clean = function (v) {
+    v = String(v || "");
+    return /^[=+@\t\r-]/.test(v) ? "'" + v : v;
+  };
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Sana", "Telefon", "Telegram", "Umidlar"]);
+  }
+  sheet.appendRow([
+    new Date(),
+    clean(e.parameter.phone),
+    clean(e.parameter.telegram),
+    clean(e.parameter.hopes)
+  ]);
+  return ContentService.createTextOutput("OK");
+}
+
+function doGet() {
+  return ContentService.createTextOutput("OK");
+}</pre
+						>
+						<button type="button" class="copy" id="copy">Nusxalash</button>
+					</div>
+					<ol start="3">
+						<li>
+							<b>Deploy → New deployment → Web app</b>: "Execute as" =
+							<b>Me</b>, "Who has access" = <b>Anyone</b> → Deploy. Chiqqan
+							<b>Web app URL</b> ni nusxalang va <b>index.html</b> faylidagi
+							<b>APPS_SCRIPT_URL</b> o'zgaruvchisiga joylashtiring.
+						</li>
+					</ol>
+					<div class="note">
+						Ustunlar: <b>Sana · Telefon · Telegram · Umidlar</b>. URL
+						kiritilmaguncha forma demo rejimida ishlaydi (ma'lumot saqlanmaydi).
+					</div>
+					<div class="status">Holat: <span id="status-val"></span></div>
+				</section>
+			</main>
+		</div>
+
+		<script>
+			// Sozlamalar ---------------------------------------------------------------
+			// Apps Script Web app URL (https://script.google.com/macros/s/…/exec).
+			// Bo'sh bo'lsa forma demo rejimida ishlaydi — ma'lumot hech qayerga saqlanmaydi.
+			// O'rnatish qadamlari: README.md yoki sahifadagi "Google Sheets ulanishi" bo'limi.
+			// Mo'ljallangan jadval: https://docs.google.com/spreadsheets/d/1fDyJy2Dsfmu6_MQh8uAUeThXr5fhNWaNX-nqO8WmLhw/
+			const APPS_SCRIPT_URL =
+				"https://script.google.com/macros/s/AKfycbxpGmbaqOLKXmHxYvLCNNxBv8AHHDafhib_C2cwuhy7zsAtWnN2RSQzEO8B9bDmxofL/exec";
+			const SHOW_TELEGRAM = false;
+			// --------------------------------------------------------------------------
+
+			const $ = (s) => document.querySelector(s);
+			const form = $("#form"),
+				phone = $("#phone"),
+				tg = $("#tg"),
+				phoneError = $("#phone-error"),
+				doneCard = $("#done"),
+				submitBtn = $("#submit"),
+				setup = $("#setup"),
+				toggleSetup = $("#toggle-setup");
+
+			$("#tg-field").hidden = !SHOW_TELEGRAM;
+			$("#status-val").textContent = APPS_SCRIPT_URL
+				? "✅ Ulangan — yuborilganlar Sheets-ga tushadi"
+				: "⚠️ URL kiritilmagan — demo rejim";
+
+			function fmtPhone(raw, typed) {
+				let d = raw.replace(/\D/g, "");
+				// Qo'yilgan (paste/autofill) "+998 90 …" dan davlat kodini olib tashlaymiz.
+				// Yozib kiritilganda emas — aks holda 99 8… bilan boshlanadigan to'liq
+				// raqam ortiqcha tugma bosilganda buziladi.
+				if (!typed && d.length > 9 && d.startsWith("998")) d = d.slice(3);
+				d = d.slice(0, 9);
+				return [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)]
+					.filter(Boolean)
+					.join(" ");
+			}
+
+			phone.addEventListener("input", (e) => {
+				const digitsBeforeCaret = phone.value
+					.slice(0, phone.selectionStart)
+					.replace(/\D/g, "").length;
+				phone.value = fmtPhone(phone.value, e.inputType === "insertText");
+				let pos = 0,
+					seen = 0;
+				while (pos < phone.value.length && seen < digitsBeforeCaret) {
+					if (/\d/.test(phone.value[pos])) seen++;
+					pos++;
+				}
+				phone.setSelectionRange(pos, pos);
+				phoneError.hidden = true;
+				phone.removeAttribute("aria-invalid");
+			});
+
+			form.addEventListener("submit", (e) => {
+				e.preventDefault();
+				const digits = phone.value.replace(/\D/g, "");
+				if (digits.length !== 9) {
+					phoneError.hidden = false;
+					phone.setAttribute("aria-invalid", "true");
+					phone.focus();
+					return;
+				}
+				phoneError.hidden = true;
+				submitBtn.disabled = true;
+				submitBtn.textContent = "Yuborilmoqda…";
+
+				const finish = () => {
+					form.hidden = true;
+					doneCard.hidden = false;
+					doneCard.focus();
+					submitBtn.disabled = false;
+					submitBtn.textContent = "Ro'yxatdan o'tish";
+				};
+				const body = new URLSearchParams({
+					phone: "+998" + digits,
+					telegram: tg.value.trim(),
+					hopes: [...form.querySelectorAll('input[name="hope"]:checked')]
+						.map((c) => c.value)
+						.join(", "),
+				});
+				if (APPS_SCRIPT_URL) {
+					fetch(APPS_SCRIPT_URL, {
+						method: "POST",
+						mode: "no-cors",
+						body,
+					}).then(finish, finish);
+				} else {
+					setTimeout(finish, 500);
+				}
+			});
+
+			$("#reset").addEventListener("click", () => {
+				form.reset();
+				phoneError.hidden = true;
+				phone.removeAttribute("aria-invalid");
+				doneCard.hidden = true;
+				form.hidden = false;
+				form.focus();
+			});
+
+			toggleSetup.addEventListener("click", () => {
+				setup.hidden = !setup.hidden;
+				toggleSetup.setAttribute("aria-expanded", String(!setup.hidden));
+			});
+
+			const copyBtn = $("#copy");
+			let copyTimer;
+			copyBtn.addEventListener("click", () => {
+				navigator.clipboard.writeText($("#code").textContent);
+				copyBtn.textContent = "Nusxalandi ✓";
+				clearTimeout(copyTimer);
+				copyTimer = setTimeout(() => {
+					copyBtn.textContent = "Nusxalash";
+				}, 1600);
+			});
+		</script>
+	</body>
+</html>
