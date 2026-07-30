@@ -721,26 +721,35 @@
 			});
 
 			phone.addEventListener("input", (e) => {
+				const prev = phone.value;
 				const caret = phone.selectionStart;
-				const atEnd = caret === phone.value.length;
-				const digitsBeforeCaret = phone.value
-					.slice(0, caret)
-					.replace(/\D/g, "").length;
-				const next = fmtPhone(phone.value, e.inputType === "insertText");
+				const next = fmtPhone(prev, e.inputType === "insertText");
 
-				if (next !== phone.value) phone.value = next;
+				// Most keystrokes don't shift a separator, so the caret the browser
+				// already set is correct. Leaving the selection alone in that case
+				// keeps the Android IME's composing region intact — rewriting it on
+				// every key is what drops and doubles characters.
+				if (next !== prev) {
+					// Measured against `prev`: after reformatting, `next` may be a
+					// character longer, so "was at the end" has to be decided first.
+					const atEnd = caret === prev.length;
+					const digitsBeforeCaret = prev
+						.slice(0, caret)
+						.replace(/\D/g, "").length;
 
-				// Typing at the end is the overwhelmingly common path, and there
-				// the caret is already right. Setting it anyway resets the Android
-				// IME's composing region mid-word, which drops characters.
-				if (!atEnd) {
-					let pos = 0,
-						seen = 0;
-					while (pos < next.length && seen < digitsBeforeCaret) {
-						if (/\d/.test(next[pos])) seen++;
-						pos++;
+					phone.value = next;
+
+					if (atEnd) {
+						phone.setSelectionRange(next.length, next.length);
+					} else {
+						let pos = 0,
+							seen = 0;
+						while (pos < next.length && seen < digitsBeforeCaret) {
+							if (/\d/.test(next[pos])) seen++;
+							pos++;
+						}
+						phone.setSelectionRange(pos, pos);
 					}
-					phone.setSelectionRange(pos, pos);
 				}
 
 				phoneError.hidden = true;
